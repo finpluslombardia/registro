@@ -17,20 +17,24 @@
             --primary: #2563eb; --primary-hover: #1d4ed8; --danger: #ef4444;
             --tl-gray: #e5e7eb; --tl-red: #ef4444; --tl-yellow: #f59e0b; --tl-green: #10b981;
             /* LIQUID GLASS */
-            --glass-bg: rgba(255,255,255,0.55); --glass-bg-strong: rgba(255,255,255,0.78);
+            --glass-bg: rgba(255,255,255,0.42); --glass-bg-strong: rgba(255,255,255,0.62);
             --glass-border: rgba(255,255,255,0.65); --glass-highlight: rgba(255,255,255,0.85);
             --glass-shadow: 0 8px 32px rgba(31,41,55,0.10);
-            --glass-input-bg: rgba(255,255,255,0.55);
+            --glass-input-bg: rgba(255,255,255,0.5);
+            --glass-sheen: linear-gradient(135deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.08) 45%, rgba(255,255,255,0.22) 100%);
+            --glass-rim: inset 0 1px 0 rgba(255,255,255,0.9), inset 0 0 0 1px rgba(255,255,255,0.35), inset 0 -10px 24px rgba(255,255,255,0.18);
         }
         body.dark-mode {
             --bg-body: #111827; --bg-card: #1f2937; --text-main: #f9fafb; --text-sub: #9ca3af;
             --border: #374151; --input-bg: #374151; --primary: #3b82f6; --primary-hover: #60a5fa;
             --tl-gray: #4b5563;
             /* LIQUID GLASS (DARK) */
-            --glass-bg: rgba(31,41,55,0.55); --glass-bg-strong: rgba(31,41,55,0.78);
+            --glass-bg: rgba(40,50,70,0.40); --glass-bg-strong: rgba(48,60,84,0.55);
             --glass-border: rgba(255,255,255,0.10); --glass-highlight: rgba(255,255,255,0.07);
             --glass-shadow: 0 8px 32px rgba(0,0,0,0.45);
             --glass-input-bg: rgba(17,24,39,0.45);
+            --glass-sheen: linear-gradient(135deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.02) 45%, rgba(255,255,255,0.07) 100%);
+            --glass-rim: inset 0 1px 0 rgba(255,255,255,0.22), inset 0 0 0 1px rgba(255,255,255,0.07), inset 0 -10px 24px rgba(255,255,255,0.04);
         }
 
         /* --- BASE STYLES --- */
@@ -39,36 +43,36 @@
             font-family: 'Inter', sans-serif; background-color: var(--bg-body); color: var(--text-main);
             padding: 20px; margin: 0; transition: 0.3s;
             background-image:
-                radial-gradient(circle at 12% 12%, rgba(37,99,235,0.16), transparent 45%),
-                radial-gradient(circle at 88% 18%, rgba(124,58,237,0.13), transparent 50%),
-                radial-gradient(circle at 50% 95%, rgba(16,185,129,0.11), transparent 50%);
+                radial-gradient(circle at 12% 12%, rgba(37,99,235,0.30), transparent 45%),
+                radial-gradient(circle at 88% 18%, rgba(124,58,237,0.24), transparent 50%),
+                radial-gradient(circle at 50% 95%, rgba(16,185,129,0.20), transparent 50%);
             background-attachment: fixed;
         }
         body.dark-mode {
             background-image:
-                radial-gradient(circle at 12% 12%, rgba(59,130,246,0.16), transparent 45%),
-                radial-gradient(circle at 88% 18%, rgba(124,58,237,0.13), transparent 50%),
+                radial-gradient(circle at 12% 12%, rgba(59,130,246,0.28), transparent 45%),
+                radial-gradient(circle at 88% 18%, rgba(124,58,237,0.24), transparent 50%),
                 radial-gradient(circle at 50% 95%, rgba(16,185,129,0.10), transparent 50%);
         }
         body.no-scroll { overflow: hidden; }
 
         .container {
-            max-width: 100%; margin: 0 auto; background: var(--glass-bg);
+            max-width: 100%; margin: 0 auto; background: var(--glass-sheen), var(--glass-bg);
             padding: 30px; border-radius: 28px; min-height: 85vh;
             border: 1px solid var(--glass-border);
-            box-shadow: var(--glass-shadow), inset 0 1px 0 var(--glass-highlight);
+            box-shadow: var(--glass-shadow), var(--glass-rim);
             -webkit-backdrop-filter: blur(24px) saturate(180%);
             backdrop-filter: blur(24px) saturate(180%);
             overflow-x: hidden;
         }
 
         .section-box {
-            background: var(--glass-bg);
+            background: var(--glass-sheen), var(--glass-bg);
             padding: 15px; border-radius: 20px;
             border: 1px solid var(--glass-border); margin-bottom: 25px;
             width: 100%; box-sizing: border-box;
-            -webkit-backdrop-filter: blur(16px) saturate(160%);
-            backdrop-filter: blur(16px) saturate(160%);
+            -webkit-backdrop-filter: blur(16px) saturate(190%);
+            backdrop-filter: blur(16px) saturate(190%);
             box-shadow: var(--glass-shadow);
         }
         
@@ -117,15 +121,15 @@
             background: var(--glass-input-bg); color: var(--text-main); box-sizing: border-box;
             font-size: 15px; outline: none; font-family: 'Inter', sans-serif; height: 48px;
             max-width: 100%; min-width: 0;
-            -webkit-backdrop-filter: blur(10px) saturate(160%);
-            backdrop-filter: blur(10px) saturate(160%);
+            -webkit-backdrop-filter: blur(10px) saturate(190%);
+            backdrop-filter: blur(10px) saturate(190%);
             transition: border-color 0.2s, box-shadow 0.2s;
         }
         textarea { height: auto; min-height: 50px; }
         input:focus, select:focus, textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
         input[type="date"] { -webkit-appearance: none; appearance: none; display: block; }
 
-        button.action-btn { background: var(--glass-bg-strong); color: var(--text-main); border: 1px solid var(--glass-border); padding: 0; border-radius: 12px; cursor: pointer; font-size: 1.2rem; width: 40px; height: 40px; display:flex; align-items:center; justify-content:center; transition: all 0.2s; -webkit-backdrop-filter: blur(12px) saturate(160%); backdrop-filter: blur(12px) saturate(160%); box-shadow: 0 2px 8px rgba(31,41,55,0.08), inset 0 1px 0 var(--glass-highlight); }
+        button.action-btn { background: var(--glass-sheen), var(--glass-bg-strong); color: var(--text-main); border: 1px solid var(--glass-border); padding: 0; border-radius: 12px; cursor: pointer; font-size: 1.2rem; width: 40px; height: 40px; display:flex; align-items:center; justify-content:center; transition: all 0.2s; -webkit-backdrop-filter: blur(12px) saturate(190%); backdrop-filter: blur(12px) saturate(190%); box-shadow: 0 2px 8px rgba(31,41,55,0.08), var(--glass-rim); }
         button.action-btn:active { transform: scale(0.94); }
         button.logout-btn { background: var(--danger); color: white; border: none; padding: 0 14px; border-radius: 10px; font-weight: 700; cursor: pointer; font-size: 0.85rem; height: 40px; box-shadow: 0 4px 12px rgba(239,68,68,0.3); }
         button.primary-btn { width: 100%; padding: 14px; background: linear-gradient(135deg, var(--primary), var(--primary-hover)); color: white; border: none; border-radius: 14px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 10px; box-shadow: 0 6px 16px rgba(37,99,235,0.35), inset 0 1px 0 rgba(255,255,255,0.25); transition: transform 0.15s; }
@@ -136,9 +140,9 @@
             background: linear-gradient(135deg, rgba(37,99,235,0.14), rgba(37,99,235,0.04));
             border: 1px solid rgba(37,99,235,0.35); border-radius: 16px;
             padding: 12px 15px; margin-bottom: 25px; display: flex; align-items: center; gap: 15px;
-            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12), inset 0 1px 0 var(--glass-highlight);
-            -webkit-backdrop-filter: blur(16px) saturate(160%);
-            backdrop-filter: blur(16px) saturate(160%);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12), var(--glass-rim);
+            -webkit-backdrop-filter: blur(16px) saturate(190%);
+            backdrop-filter: blur(16px) saturate(190%);
         }
         .gsb-label { font-weight: 800; color: var(--primary); font-size: 1rem; white-space: nowrap; }
         .gsb-select { flex: 1; padding: 10px; border: 2px solid var(--primary); font-weight: 700; cursor: pointer; height: auto; font-size: 0.95rem; }
@@ -155,13 +159,13 @@
         .grid-courses { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px; }
         #main-admin-grid { margin-bottom: 25px; }
         .overview-card, .user-card, .course-folder, .ac-course-card {
-            background: var(--glass-bg-strong); border: 1px solid var(--glass-border); border-radius: 16px;
+            background: var(--glass-sheen), var(--glass-bg-strong); border: 1px solid var(--glass-border); border-radius: 16px;
             padding: 15px; text-align: center; cursor: pointer;
-            box-shadow: 0 4px 16px rgba(31,41,55,0.06), inset 0 1px 0 var(--glass-highlight); transition: transform 0.2s, box-shadow 0.2s;
-            -webkit-backdrop-filter: blur(14px) saturate(160%);
-            backdrop-filter: blur(14px) saturate(160%);
+            box-shadow: 0 4px 16px rgba(31,41,55,0.06), var(--glass-rim); transition: transform 0.2s, box-shadow 0.2s;
+            -webkit-backdrop-filter: blur(18px) saturate(190%);
+            backdrop-filter: blur(18px) saturate(190%);
         }
-        .overview-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(31,41,55,0.1), inset 0 1px 0 var(--glass-highlight); }
+        .overview-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(31,41,55,0.1), var(--glass-rim); }
         .user-card { text-align: left; }
         .user-card.active { border: 2px solid var(--primary); background: rgba(37, 99, 235, 0.08); }
         .course-folder { border-bottom: 4px solid var(--primary); display: flex; flex-direction: column; justify-content: flex-start; padding: 12px; }
@@ -176,15 +180,15 @@
         .cf-meta { display: flex; gap: 8px; font-size: 0.8rem; color: var(--text-sub); font-weight: 600; }
         .cf-stat-item { display:flex; gap: 5px; align-items:center; color: var(--text-main); }
         .cf-actions { display: flex; gap: 8px; margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); }
-        .cf-actions button { flex: 1; padding: 7px 6px; border-radius: 10px; border: 1px solid var(--glass-border); background: var(--glass-bg); cursor: pointer; font-size: 0.75rem; font-weight: 700; color: var(--text-main); transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 4px; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+        .cf-actions button { flex: 1; padding: 7px 6px; border-radius: 10px; border: 1px solid var(--glass-border); background: var(--glass-sheen), var(--glass-bg); cursor: pointer; font-size: 0.75rem; font-weight: 700; color: var(--text-main); transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 4px; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
         .cf-actions button:hover { background: var(--border); }
         .cf-history-btn { color: var(--primary) !important; }
 
         .oc-name { font-size: 1rem; font-weight: 800; margin-bottom: 6px; display: block; }
-        .oc-count { background: var(--glass-bg); padding: 4px 12px; border-radius: 15px; font-size: 0.85rem; font-weight: 600; color: var(--text-sub); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+        .oc-count { background: var(--glass-sheen), var(--glass-bg); padding: 4px 12px; border-radius: 15px; font-size: 0.85rem; font-weight: 600; color: var(--text-sub); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 
         .btn-group { display: flex; gap: 8px; margin-top: 5px; }
-        .btn-group button { flex: 1; padding: 8px; border-radius: 10px; border: 1px solid var(--glass-border); cursor: pointer; background: var(--glass-bg); font-weight: 600; font-size: 0.85rem; transition: 0.2s; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+        .btn-group button { flex: 1; padding: 8px; border-radius: 10px; border: 1px solid var(--glass-border); cursor: pointer; background: var(--glass-sheen), var(--glass-bg); font-weight: 600; font-size: 0.85rem; transition: 0.2s; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
         .btn-group button:hover { background: var(--border); }
 
         /* SEZIONI DETTAGLIO ISTRUTTORE/GIORNO/LIVELLO: titolo + box corsi compatti, senza click intermedio */
@@ -192,27 +196,27 @@
         .detail-section:last-child { margin-bottom: 0; }
         .detail-section-title { font-weight: 800; color: var(--primary); font-size: 0.95rem; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--primary); text-transform: uppercase; letter-spacing: 0.3px; }
         .detail-courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 15px; }
-        .detail-course-card { background: var(--glass-bg-strong); border: 1px solid var(--glass-border); border-left: 4px solid var(--primary); border-radius: 14px; padding: 12px; box-shadow: 0 4px 14px rgba(31,41,55,0.06), inset 0 1px 0 var(--glass-highlight); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); }
+        .detail-course-card { background: var(--glass-sheen), var(--glass-bg-strong); border: 1px solid var(--glass-border); border-left: 4px solid var(--primary); border-radius: 14px; padding: 12px; box-shadow: 0 4px 14px rgba(31,41,55,0.06), var(--glass-rim); -webkit-backdrop-filter: blur(18px) saturate(190%); backdrop-filter: blur(18px) saturate(190%); }
         .dc-title { font-weight: 800; color: var(--primary); font-size: 0.92rem; cursor: pointer; display: block; margin-bottom: 6px; line-height: 1.25; }
         .dc-meta { font-size: 0.78rem; color: var(--text-sub); margin-bottom: 3px; }
         .dc-actions { display: flex; gap: 6px; margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); }
-        .dc-actions button { width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--glass-border); background: var(--glass-bg); cursor: pointer; font-size: 0.95rem; display: flex; align-items: center; justify-content: center; transition: 0.2s; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+        .dc-actions button { width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--glass-border); background: var(--glass-sheen), var(--glass-bg); cursor: pointer; font-size: 0.95rem; display: flex; align-items: center; justify-content: center; transition: 0.2s; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
         .dc-actions button:hover { background: var(--border); }
 
         /* LESSON CARD */
         .lesson-card {
-            background: var(--glass-bg-strong); border: 1px solid var(--glass-border); border-left: 4px solid var(--primary);
-            border-radius: 14px; padding: 12px; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(31,41,55,0.06), inset 0 1px 0 var(--glass-highlight);
-            -webkit-backdrop-filter: blur(14px) saturate(160%);
-            backdrop-filter: blur(14px) saturate(160%);
+            background: var(--glass-sheen), var(--glass-bg-strong); border: 1px solid var(--glass-border); border-left: 4px solid var(--primary);
+            border-radius: 14px; padding: 12px; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(31,41,55,0.06), var(--glass-rim);
+            -webkit-backdrop-filter: blur(18px) saturate(190%);
+            backdrop-filter: blur(18px) saturate(190%);
         }
         .lesson-card:last-child { margin-bottom: 0; }
         .lc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; border-bottom: 1px solid var(--border); padding-bottom: 8px; font-size: 0.85rem; color: var(--text-sub); }
         .lc-info { display: flex; align-items: center; gap: 10px; }
         .lc-date { font-weight: 800; color: var(--text-main); font-size: 0.95rem; }
-        .lc-badge { background: var(--glass-bg); padding: 2px 8px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; color: var(--text-sub); border: 1px solid var(--glass-border); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+        .lc-badge { background: var(--glass-sheen), var(--glass-bg); padding: 2px 8px; border-radius: 10px; font-size: 0.8rem; font-weight: 700; color: var(--text-sub); border: 1px solid var(--glass-border); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
         .lc-actions { display: flex; gap: 8px; }
-        .mini-btn { width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--glass-border); background: var(--glass-bg); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1rem; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+        .mini-btn { width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--glass-border); background: var(--glass-sheen), var(--glass-bg); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1rem; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
         .mini-btn.delete { color: var(--danger); border-color: rgba(239, 68, 68, 0.3); }
         .lc-row { margin-bottom: 4px; font-size: 0.9rem; line-height: 1.35; color: var(--text-main); }
         .lc-icon { display: inline-block; width: 20px; text-align: center; margin-right: 4px; }
@@ -229,14 +233,14 @@
         .agenda-col.is-today .agenda-header { color: var(--primary); }
         .agenda-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
         #admin-agenda-view { margin-bottom: 25px; }
-        .agenda-col { background: var(--glass-bg); border-radius: 16px; padding: 10px; min-height: 200px; border: 1px solid var(--glass-border); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); }
+        .agenda-col { background: var(--glass-sheen), var(--glass-bg); border-radius: 16px; padding: 10px; min-height: 200px; border: 1px solid var(--glass-border); -webkit-backdrop-filter: blur(18px) saturate(190%); backdrop-filter: blur(18px) saturate(190%); }
         .agenda-header { text-align: center; font-weight: 800; color: var(--primary); border-bottom: 2px solid var(--primary); padding-bottom: 8px; margin-bottom: 10px; text-transform: uppercase; font-size: 0.85rem; }
         .agenda-course-card {
-            background: var(--glass-bg-strong); border: 1px solid var(--glass-border); border-left: 3px solid var(--text-sub); border-radius: 10px;
-            padding: 8px 10px; margin-bottom: 8px; font-size: 0.8rem; box-shadow: 0 2px 6px rgba(31,41,55,0.05), inset 0 1px 0 var(--glass-highlight);
+            background: var(--glass-sheen), var(--glass-bg-strong); border: 1px solid var(--glass-border); border-left: 3px solid var(--text-sub); border-radius: 10px;
+            padding: 8px 10px; margin-bottom: 8px; font-size: 0.8rem; box-shadow: 0 2px 6px rgba(31,41,55,0.05), var(--glass-rim);
             cursor: pointer; transition: transform 0.2s;
-            -webkit-backdrop-filter: blur(10px) saturate(160%);
-            backdrop-filter: blur(10px) saturate(160%);
+            -webkit-backdrop-filter: blur(10px) saturate(190%);
+            backdrop-filter: blur(10px) saturate(190%);
         }
         .agenda-course-card:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(31,41,55,0.12); }
         .agenda-course-card.done { border-left-color: #10b981; }
@@ -260,24 +264,24 @@
         .collapsible-box.collapsed .toggle-icon { transform: rotate(-90deg); }
 
         /* GESTIONE LIVELLI (AMBER) */
-        .levels-mgmt-section { background: linear-gradient(135deg, rgba(245,158,11,0.14), rgba(245,158,11,0.03)); border: 1px solid rgba(245,158,11,0.4); margin-bottom: 25px; box-shadow: 0 8px 24px rgba(245,158,11,0.08), inset 0 1px 0 var(--glass-highlight); }
+        .levels-mgmt-section { background: linear-gradient(135deg, rgba(245,158,11,0.14), rgba(245,158,11,0.03)); border: 1px solid rgba(245,158,11,0.4); margin-bottom: 25px; box-shadow: 0 8px 24px rgba(245,158,11,0.08), var(--glass-rim); }
         .levels-mgmt-section .collapsible-title { color: #b45309; }
         body.dark-mode .levels-mgmt-section .collapsible-title { color: #fbbf24; }
 
         /* NUOVA ASSEGNAZIONE (VERDE, come "Nuova Lezione") */
-        .new-assignment-section { background: linear-gradient(135deg, rgba(16,185,129,0.14), rgba(16,185,129,0.03)); border: 1px solid rgba(16,185,129,0.4); margin-bottom: 25px; box-shadow: 0 8px 24px rgba(16,185,129,0.08), inset 0 1px 0 var(--glass-highlight); }
+        .new-assignment-section { background: linear-gradient(135deg, rgba(16,185,129,0.14), rgba(16,185,129,0.03)); border: 1px solid rgba(16,185,129,0.4); margin-bottom: 25px; box-shadow: 0 8px 24px rgba(16,185,129,0.08), var(--glass-rim); }
         .new-assignment-section .collapsible-title { color: #10b981; }
         .create-grid { display: grid; grid-template-columns: 1fr 1fr 1fr 1.5fr auto; gap: 12px; align-items: end; }
         .levels-container { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; margin-bottom: 20px;}
-        .level-tag { background: var(--glass-bg-strong); border: 2px solid #f59e0b; color: #b45309; padding: 6px 14px; border-radius: 25px; font-weight: 700; font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; gap: 6px; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+        .level-tag { background: var(--glass-sheen), var(--glass-bg-strong); border: 2px solid #f59e0b; color: #b45309; padding: 6px 14px; border-radius: 25px; font-weight: 700; font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; gap: 6px; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 
         /* SWITCHER */
         .view-switch-container { display: flex; gap: 8px; margin-bottom: 20px; border-bottom: 2px solid var(--border); padding-bottom: 15px; overflow-x: auto; }
-        .switch-btn { flex: 1; padding: 10px; border: 1px solid var(--glass-border); background: var(--glass-bg); border-radius: 12px; font-weight: 700; color: var(--text-sub); cursor: pointer; white-space: nowrap; font-size: 0.95rem; -webkit-backdrop-filter: blur(10px) saturate(160%); backdrop-filter: blur(10px) saturate(160%); transition: 0.2s; }
+        .switch-btn { flex: 1; padding: 10px; border: 1px solid var(--glass-border); background: var(--glass-sheen), var(--glass-bg); border-radius: 12px; font-weight: 700; color: var(--text-sub); cursor: pointer; white-space: nowrap; font-size: 0.95rem; -webkit-backdrop-filter: blur(10px) saturate(190%); backdrop-filter: blur(10px) saturate(190%); transition: 0.2s; }
         .switch-btn.active { background: linear-gradient(135deg, var(--primary), var(--primary-hover)); color: white; border-color: transparent; box-shadow: 0 6px 14px rgba(37, 99, 235, 0.35), inset 0 1px 0 rgba(255,255,255,0.25); }
 
         /* TRAFFIC LIGHTS */
-        .obj-container { background: var(--glass-bg-strong); border-radius: 14px; padding: 12px; margin-bottom: 12px; border: 1px solid var(--glass-border); box-shadow: 0 4px 12px rgba(31,41,55,0.05), inset 0 1px 0 var(--glass-highlight); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); }
+        .obj-container { background: var(--glass-sheen), var(--glass-bg-strong); border-radius: 14px; padding: 12px; margin-bottom: 12px; border: 1px solid var(--glass-border); box-shadow: 0 4px 12px rgba(31,41,55,0.05), var(--glass-rim); -webkit-backdrop-filter: blur(18px) saturate(190%); backdrop-filter: blur(18px) saturate(190%); }
         .obj-level-header { font-weight: 800; color: var(--primary); margin-bottom: 8px; font-size: 0.85rem; text-transform: uppercase; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
         .obj-item { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid rgba(0,0,0,0.05); }
         .traffic-light { width: 22px; height: 22px; border-radius: 50%; border: 3px solid rgba(0,0,0,0.05); cursor: pointer; flex-shrink: 0; box-shadow: inset 0 1px 2px rgba(255,255,255,0.4); }
@@ -286,8 +290,8 @@
 
         /* SELETTORE COLORE OBIETTIVI (POPOVER) */
         .color-picker-popover {
-            position: fixed; display: flex; gap: 10px; background: var(--glass-bg-strong); border: 1px solid var(--glass-border);
-            border-radius: 30px; padding: 8px 12px; box-shadow: 0 8px 28px rgba(0,0,0,0.22), inset 0 1px 0 var(--glass-highlight); z-index: 5000;
+            position: fixed; display: flex; gap: 10px; background: var(--glass-sheen), var(--glass-bg-strong); border: 1px solid var(--glass-border);
+            border-radius: 30px; padding: 8px 12px; box-shadow: 0 8px 28px rgba(0,0,0,0.22), var(--glass-rim); z-index: 5000;
             -webkit-backdrop-filter: blur(20px) saturate(180%);
             backdrop-filter: blur(20px) saturate(180%);
         }
@@ -307,13 +311,13 @@
 
         /* MODALS */
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.45); z-index: 2000; display: none; justify-content: center; align-items: center; padding: 20px; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-        .modal-box { background: var(--glass-bg-strong); padding: 25px; border-radius: 22px; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; border: 1px solid var(--glass-border); box-shadow: 0 25px 60px rgba(0,0,0,0.3), inset 0 1px 0 var(--glass-highlight); color: var(--text-main); -webkit-backdrop-filter: blur(28px) saturate(180%); backdrop-filter: blur(28px) saturate(180%); }
+        .modal-box { background: var(--glass-sheen), var(--glass-bg-strong); padding: 25px; border-radius: 22px; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; border: 1px solid var(--glass-border); box-shadow: 0 25px 60px rgba(0,0,0,0.3), var(--glass-rim); color: var(--text-main); -webkit-backdrop-filter: blur(28px) saturate(180%); backdrop-filter: blur(28px) saturate(180%); }
         .modal-title { margin-top:0; margin-bottom: 15px; font-size: 1.3rem; color: var(--primary); border-bottom: 2px solid var(--border); padding-bottom: 10px; }
         .modal-actions { display: flex; gap: 10px; margin-top: 25px; }
         .btn-cancel, .btn-confirm { flex: 1; padding: 12px; border-radius: 12px; font-weight: 700; border: none; cursor: pointer; font-size: 0.95rem; }
         .btn-cancel { background: var(--border); color: var(--text-main); } .btn-confirm { background: linear-gradient(135deg, var(--primary), var(--primary-hover)); color: white; box-shadow: 0 4px 12px rgba(37,99,235,0.3); }
 
-        .btn-back { background: var(--glass-bg); color: var(--text-main); border: 1px solid var(--glass-border); padding: 6px 12px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 0.9rem; transition: background 0.2s; display: inline-flex; align-items: center; gap: 5px; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+        .btn-back { background: var(--glass-sheen), var(--glass-bg); color: var(--text-main); border: 1px solid var(--glass-border); padding: 6px 12px; border-radius: 10px; font-weight: 600; cursor: pointer; font-size: 0.9rem; transition: background 0.2s; display: inline-flex; align-items: center; gap: 5px; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
         .btn-back:hover { background: var(--border); }
 
         /* UTILS */
@@ -326,18 +330,18 @@
         .today-section {
             background: linear-gradient(135deg, rgba(37,99,235,0.14), rgba(37,99,235,0.03));
             border: 1px solid rgba(37,99,235,0.4);
-            box-shadow: 0 8px 24px rgba(37,99,235,0.08), inset 0 1px 0 var(--glass-highlight);
+            box-shadow: 0 8px 24px rgba(37,99,235,0.08), var(--glass-rim);
         }
         .today-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 15px; flex-wrap: wrap; gap: 6px; }
         .today-greeting { margin: 0; font-size: 1.25rem; font-weight: 800; color: var(--primary); }
         .today-date { font-size: 0.9rem; color: var(--text-sub); font-weight: 600; text-transform: capitalize; }
         .today-courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
         .today-course-card {
-            background: var(--glass-bg-strong); border: 1.5px solid var(--glass-border); border-radius: 16px;
+            background: var(--glass-sheen), var(--glass-bg-strong); border: 1.5px solid var(--glass-border); border-radius: 16px;
             padding: 14px; cursor: pointer; transition: 0.2s; text-align: left;
-            box-shadow: 0 4px 14px rgba(31,41,55,0.06), inset 0 1px 0 var(--glass-highlight);
-            -webkit-backdrop-filter: blur(14px) saturate(160%);
-            backdrop-filter: blur(14px) saturate(160%);
+            box-shadow: 0 4px 14px rgba(31,41,55,0.06), var(--glass-rim);
+            -webkit-backdrop-filter: blur(18px) saturate(190%);
+            backdrop-filter: blur(18px) saturate(190%);
         }
         .today-course-card:hover { transform: translateY(-2px); border-color: var(--primary); box-shadow: 0 6px 16px rgba(37,99,235,0.2); }
         .today-course-card.done { border-color: #10b981; background: rgba(16,185,129,0.1); }
@@ -353,7 +357,7 @@
         .lesson-section {
             background: linear-gradient(135deg, rgba(16,185,129,0.14), rgba(16,185,129,0.03));
             border: 1px solid rgba(16,185,129,0.4);
-            box-shadow: 0 8px 24px rgba(16,185,129,0.08), inset 0 1px 0 var(--glass-highlight);
+            box-shadow: 0 8px 24px rgba(16,185,129,0.08), var(--glass-rim);
         }
         .lesson-section-title { margin: 0; font-size: 1.2rem; color: #10b981; display: flex; justify-content: space-between; align-items: center; cursor: pointer; user-select: none; }
         .lesson-section-title:active { opacity: 0.7; }
@@ -366,7 +370,7 @@
         .mycourses-section {
             background: linear-gradient(135deg, rgba(124,58,237,0.14), rgba(124,58,237,0.03));
             border: 1px solid rgba(124,58,237,0.4);
-            box-shadow: 0 8px 24px rgba(124,58,237,0.08), inset 0 1px 0 var(--glass-highlight);
+            box-shadow: 0 8px 24px rgba(124,58,237,0.08), var(--glass-rim);
         }
         .mycourses-section-title { margin: 0 0 15px 0; font-size: 1.2rem; color: #7c3aed; }
         
@@ -378,7 +382,7 @@
 
         /* NOTIFICHE */
         .notif-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.35); z-index: 3000; display: none; justify-content: center; padding-top: 80px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-        .notif-box { background: var(--glass-bg-strong); width: 480px; max-width: 95%; border-radius: 24px; display: flex; flex-direction: column; max-height: 80vh; border: 1px solid var(--glass-border); box-shadow: 0 20px 50px rgba(0,0,0,0.25), inset 0 1px 0 var(--glass-highlight); -webkit-backdrop-filter: blur(26px) saturate(180%); backdrop-filter: blur(26px) saturate(180%); }
+        .notif-box { background: var(--glass-sheen), var(--glass-bg-strong); width: 480px; max-width: 95%; border-radius: 24px; display: flex; flex-direction: column; max-height: 80vh; border: 1px solid var(--glass-border); box-shadow: 0 20px 50px rgba(0,0,0,0.25), var(--glass-rim); -webkit-backdrop-filter: blur(26px) saturate(180%); backdrop-filter: blur(26px) saturate(180%); }
         .notif-header { padding: 20px; border-bottom: 1px solid var(--border); font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
         .notif-list { flex: 1; overflow-y: auto; padding: 0; }
         .notif-item { padding: 15px; border-bottom: 1px solid var(--border); border-left: 5px solid var(--primary); background: rgba(37, 99, 235, 0.07); }
@@ -462,9 +466,52 @@
             .storico-header { flex-direction: column; align-items: flex-start; gap: 12px; }
             .storico-actions { width: 100%; justify-content: space-between; flex-direction: row-reverse; }
         }
+
+        /* --- ICONE LIQUID GLASS (sostituiscono le emoji) --- */
+        .ic { width: 1.55em; height: 1.55em; padding: 0.3em; vertical-align: -0.4em; margin-right: 0.3em; flex-shrink: 0;
+              fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
+              border-radius: 32%; box-sizing: border-box; display: inline-block;
+              background: linear-gradient(150deg, color-mix(in srgb, currentColor 26%, transparent), color-mix(in srgb, currentColor 8%, transparent));
+              box-shadow: inset 0 1px 0 rgba(255,255,255,0.75), inset 0 0 0 1px rgba(255,255,255,0.25), 0 2px 6px color-mix(in srgb, currentColor 22%, transparent);
+              -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+        button.action-btn .ic, .mini-btn .ic, .dc-actions .ic, .logout-btn .ic { margin-right: 0; vertical-align: middle; }
+        .dc-actions button .ic, .mini-btn .ic { width: 1.9em; height: 1.9em; }
+        .lc-icon .ic { margin-right: 0; vertical-align: -0.35em; }
+        .lc-icon { width: 28px; }
+        .modal-title .ic, .section-title .ic { width: 1.4em; height: 1.4em; }
+        .ac-check-icon .ic { margin: 0; width: 1.5em; height: 1.5em; color: var(--text-sub); }
+        .agenda-course-card.done .ac-check-icon .ic { color: #10b981; }
+        .ac-check-icon { display: inline-flex; }
+        .today-course-card.done .tc-status .ic { color: #059669; }
+        .ic.spin { animation: none; }
+
+        /* --- MENU A PILLOLE (iOS) --- */
+        .view-switch-container { display: flex; gap: 4px; padding: 5px; margin-bottom: 20px; border: 1px solid var(--glass-border); border-radius: 999px; overflow-x: auto; scrollbar-width: none;
+            background: var(--glass-sheen), var(--glass-bg); -webkit-backdrop-filter: blur(22px) saturate(190%); backdrop-filter: blur(22px) saturate(190%);
+            box-shadow: var(--glass-shadow), var(--glass-rim); }
+        .view-switch-container::-webkit-scrollbar { display: none; }
+        .switch-btn { flex: 1; padding: 10px 18px; border: 1px solid transparent; background: transparent; border-radius: 999px; font-weight: 700; color: var(--text-sub); cursor: pointer; white-space: nowrap; font-size: 0.95rem; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none;
+            display: inline-flex; align-items: center; justify-content: center; gap: 2px; transition: background 0.25s, color 0.25s, box-shadow 0.25s, transform 0.15s; }
+        .switch-btn:active { transform: scale(0.96); }
+        .switch-btn .ic { background: none; box-shadow: none; padding: 0; width: 1.15em; height: 1.15em; vertical-align: middle; -webkit-backdrop-filter: none; backdrop-filter: none; }
+        .switch-btn.active { background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.72)); color: var(--primary); border-color: rgba(255,255,255,0.9);
+            box-shadow: 0 4px 14px rgba(31,41,55,0.16), inset 0 1px 0 #fff; }
+        body.dark-mode .switch-btn.active { background: linear-gradient(180deg, rgba(255,255,255,0.26), rgba(255,255,255,0.10)); color: #fff; border-color: rgba(255,255,255,0.22); box-shadow: 0 4px 14px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.3); }
+
+        /* pillole anche per i pulsanti piccoli */
+        .agenda-today-btn, .btn-back, .level-tag, .lc-badge, .tc-status, .oc-count { border-radius: 999px !important; }
+        button.action-btn { border-radius: 50%; }
+        button.logout-btn { border-radius: 999px; padding: 0 18px; }
+        .cf-actions button, .btn-group button { border-radius: 999px; }
+        .btn-cancel, .btn-confirm { border-radius: 999px; }
+        button.primary-btn { border-radius: 999px; }
+        .agenda-controls .action-btn { border-radius: 50%; }
+        @media (max-width: 768px) { .switch-btn { padding: 9px 12px; font-size: 0.85rem; } .view-switch-container { padding: 4px; } }
     </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-note" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.8"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.2.7 3.5 2.6 3.5 5.2"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol><symbol id="i-clip" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 4h6v2.5H9zM9 12h6M9 16h4"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 20h14"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol><symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7a2 2 0 0 1 2-2H10l2 2.5h6.5a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20V11M12 20V4M19 20v-6"/></symbol><symbol id="i-mega" viewBox="0 0 24 24"><path d="M4 10v4a1 1 0 0 0 1 1h2l8 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M18.5 9a4 4 0 0 1 0 6"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.7-6.5-11a6.5 6.5 0 0 1 13 0c0 5.3-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M15 5a4.5 4.5 0 0 0-3.8 6.2L4.5 17.9a2 2 0 0 0 2.8 2.8l6.7-6.7A4.5 4.5 0 0 0 19.5 9l-3 3-2.5-.5L13.5 9l3-3z"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></symbol><symbol id="i-hist" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1M3.5 4v4.5H8"/><path d="M12 8v4l2.5 1.5"/></symbol><symbol id="i-books" viewBox="0 0 24 24"><path d="M5 4h4v16H5zM11 4h4v16h-4z"/><path d="M17 6.5l3.5-1 2 14-3.5 1z"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol></defs></svg>
+
 
 <div id="toast"></div>
 
@@ -476,7 +523,7 @@
             <button onclick="toggleNotifications()" style="background:none; border:none; font-size:2rem; color:var(--text-main); cursor:pointer; line-height:1">×</button>
         </div>
         <div id="admin-notice-container" class="hidden" style="background:rgba(37, 99, 235, 0.04); padding:20px; border-bottom:1px solid var(--border);">
-            <h4 style="margin:0 0 10px 0; color:#2563eb; font-size: 1rem;">📢 Invia Nuovo Avviso</h4>
+            <h4 style="margin:0 0 10px 0; color:#2563eb; font-size: 1rem;"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mega"/></svg> Invia Nuovo Avviso</h4>
             <div style="display:flex; gap:10px">
                 <input type="text" id="admin-notice-text" placeholder="Messaggio..." style="flex:2; height: 40px; min-width: 0;">
                 <select id="admin-notice-target" style="flex:1; height: 40px; min-width: 0;"><option value="all">A: Tutti</option></select>
@@ -490,7 +537,7 @@
 
 <div id="instructor-obj-modal" class="modal-overlay">
     <div class="modal-box">
-        <h3 class="modal-title">🎯 Obiettivi: <span id="io-title"></span></h3>
+        <h3 class="modal-title"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target"/></svg> Obiettivi: <span id="io-title"></span></h3>
         
         <div id="io-notes" class="course-notes-box hidden"></div>
         <div id="io-last-updated" class="last-updated-text hidden"></div>
@@ -507,7 +554,7 @@
 
 <div id="activity-modal" class="modal-overlay">
     <div class="modal-box" style="height: 60vh; display: flex; flex-direction: column;">
-        <h3 class="modal-title">📝 Dettaglio Attività</h3>
+        <h3 class="modal-title"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-note"/></svg> Dettaglio Attività</h3>
         <textarea id="modal-activity-text" style="flex: 1; margin-bottom: 15px; font-size: 16px; padding: 15px; border-radius: 12px; border: 2px solid var(--border); outline: none; resize: none; background: var(--input-bg); color: var(--text-main);"></textarea>
         <div class="modal-actions">
             <button class="btn-cancel" onclick="closeModal('activity-modal')">Annulla</button>
@@ -518,7 +565,7 @@
 
 <div id="agenda-detail-modal" class="modal-overlay">
     <div class="modal-box">
-        <h3 class="modal-title" style="margin-bottom:15px">📅 Dettaglio Lezioni</h3>
+        <h3 class="modal-title" style="margin-bottom:15px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg> Dettaglio Lezioni</h3>
         <div id="agenda-detail-content"></div>
         <div class="modal-actions">
             <button class="btn-cancel" onclick="closeModal('agenda-detail-modal')" style="width:100%">Chiudi</button>
@@ -528,7 +575,7 @@
 
 <div id="objectives-config-modal" class="modal-overlay">
     <div class="modal-box">
-        <h3 class="modal-title">🎯 Definisci Obiettivi: <span id="conf-lvl-name"></span></h3>
+        <h3 class="modal-title"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target"/></svg> Definisci Obiettivi: <span id="conf-lvl-name"></span></h3>
         <p style="font-size:0.9rem; color:var(--text-sub); margin-bottom:15px">Elenca gli obiettivi didattici (uno per riga).</p>
         <textarea id="conf-obj-text" style="height:250px; line-height:1.5" placeholder="Es. Galleggiamento prono&#10;Respirazione laterale"></textarea>
         <div class="modal-actions">
@@ -540,7 +587,7 @@
 
 <div id="course-settings-modal" class="modal-overlay">
     <div class="modal-box">
-        <h3 class="modal-title">🎯 Valutazione Corso</h3>
+        <h3 class="modal-title"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target"/></svg> Valutazione Corso</h3>
         <input type="hidden" id="cs-id">
         <div class="form-group"><label>Iscritti</label><input type="number" id="cs-iscritti"></div>
         <div class="form-group"><label>Note (Visibili all'istruttore)</label><textarea id="cs-note" style="height:80px"></textarea></div>
@@ -567,7 +614,7 @@
 
 <div id="reassign-modal" class="modal-overlay">
     <div class="modal-box">
-        <h3 class="modal-title">👤 Riassegna Istruttore</h3>
+        <h3 class="modal-title"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg> Riassegna Istruttore</h3>
         <input type="hidden" id="reassign-course-id">
         <div class="form-group">
             <label>Scegli il nuovo istruttore</label>
@@ -594,23 +641,23 @@
             <div id="user-display" class="user-info">...</div>
         </div>
         <div class="header-actions">
-            <div style="position:relative"><button class="action-btn" onclick="toggleNotifications()">🔔</button><span id="notif-badge" class="notif-badge hidden">0</span></div>
-            <button class="action-btn" onclick="toggleTheme()" id="theme-toggle">☀️</button>
+            <div style="position:relative"><button class="action-btn" onclick="toggleNotifications()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bell"/></svg></button><span id="notif-badge" class="notif-badge hidden">0</span></div>
+            <button class="action-btn" onclick="toggleTheme()" id="theme-toggle"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sun"/></svg></button>
             <button class="logout-btn" onclick="logout()">Esci</button>
         </div>
     </div>
 
     <div id="admin-view" class="hidden">
         <div class="global-season-bar">
-            <span class="gsb-label">📅 Stagione Corrente:</span>
+            <span class="gsb-label"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg> Stagione Corrente:</span>
             <select id="season-selector" class="gsb-select" onchange="changeSeason()"></select>
         </div>
 
         <div class="view-switch-container">
-            <button id="btn-view-agenda" class="switch-btn active" onclick="switchAdminView('agenda')">🗓 Agenda</button>
-            <button id="btn-view-team" class="switch-btn" onclick="switchAdminView('team')">👥 Istruttori</button>
-            <button id="btn-view-levels" class="switch-btn" onclick="switchAdminView('levels')">🎚 Livelli</button>
-            <button id="btn-view-days" class="switch-btn" onclick="switchAdminView('days')">📅 Giorni</button>
+            <button id="btn-view-agenda" class="switch-btn active" onclick="switchAdminView('agenda')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg> Agenda</button>
+            <button id="btn-view-team" class="switch-btn" onclick="switchAdminView('team')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-users"/></svg> Istruttori</button>
+            <button id="btn-view-levels" class="switch-btn" onclick="switchAdminView('levels')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sliders"/></svg> Livelli</button>
+            <button id="btn-view-days" class="switch-btn" onclick="switchAdminView('days')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg> Giorni</button>
         </div>
 
         <div id="admin-agenda-view">
@@ -618,7 +665,7 @@
                 <button class="action-btn" onclick="changeAgendaWeek(-1)">&#10094;</button>
                 <div class="agenda-label-group">
                     <span id="agenda-week-label" class="agenda-week-label-text" onclick="openAgendaDatePicker()">Settimana Corrente</span>
-                    <button class="agenda-today-btn" onclick="goToTodayAgenda()">📍 Oggi</button>
+                    <button class="agenda-today-btn" onclick="goToTodayAgenda()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg> Oggi</button>
                 </div>
                 <button class="action-btn" onclick="changeAgendaWeek(1)">&#10095;</button>
             </div>
@@ -632,11 +679,11 @@
             <h4 class="mycourses-section-title" id="detail-title">Dettagli...</h4>
             
             <div class="assigned-courses-box" style="margin-top:15px">
-                <div style="font-size:0.8rem; color:var(--text-sub); font-weight:700; margin-bottom:15px; text-transform:uppercase; letter-spacing:0.3px" id="assigned-title">📋 Corsi Assegnati</div>
+                <div style="font-size:0.8rem; color:var(--text-sub); font-weight:700; margin-bottom:15px; text-transform:uppercase; letter-spacing:0.3px" id="assigned-title"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clip"/></svg> Corsi Assegnati</div>
                 
                 <div class="view-switch-container" style="margin-bottom:20px;">
-                    <button id="btn-adm-det-days" class="switch-btn active" onclick="switchAdminDetailView('days')">📅 Giorni</button>
-                    <button id="btn-adm-det-levels" class="switch-btn" onclick="switchAdminDetailView('levels')">🎚 Livelli</button>
+                    <button id="btn-adm-det-days" class="switch-btn active" onclick="switchAdminDetailView('days')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg> Giorni</button>
+                    <button id="btn-adm-det-levels" class="switch-btn" onclick="switchAdminDetailView('levels')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sliders"/></svg> Livelli</button>
                 </div>
                 
                 <div id="admin-days-grid"></div>
@@ -644,10 +691,10 @@
 
                 <div id="lessons-log-container" class="hidden">
                      <div class="storico-header">
-                         <h5 id="admin-history-title" style="margin:0; color:var(--primary); font-size:1.1rem">📝 Storico</h5>
+                         <h5 id="admin-history-title" style="margin:0; color:var(--primary); font-size:1.1rem"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-note"/></svg> Storico</h5>
                          <div class="storico-actions">
-                             <button onclick="downloadCoursePDF()" style="background:#ef4444; color:white; border:none; padding:5px 10px; border-radius:6px; cursor:pointer; font-weight:bold;">📥 PDF</button>
-                             <button class="btn-back" onclick="closeAdminHistory()">⬅ Chiudi</button>
+                             <button onclick="downloadCoursePDF()" style="background:#ef4444; color:white; border:none; padding:5px 10px; border-radius:6px; cursor:pointer; font-weight:bold;"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg> PDF</button>
+                             <button class="btn-back" onclick="closeAdminHistory()"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back"/></svg> Chiudi</button>
                          </div>
                     </div>
                     <div id="admin-lessons-list" class="section-box"></div> 
@@ -657,7 +704,7 @@
 
         <div class="section-box new-assignment-section collapsible-box collapsed" id="new-assignment-box">
             <h4 class="collapsible-title" onclick="toggleCollapsible('new-assignment-box')">
-                <span>🛠 Nuova Assegnazione</span>
+                <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wrench"/></svg> Nuova Assegnazione</span>
                 <span class="toggle-icon">▾</span>
             </h4>
             <div class="collapsible-content">
@@ -673,7 +720,7 @@
 
         <div class="section-box levels-mgmt-section collapsible-box collapsed" id="levels-mgmt-box">
             <h4 class="collapsible-title" onclick="toggleCollapsible('levels-mgmt-box')">
-                <span>🎚 Gestione Livelli</span>
+                <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sliders"/></svg> Gestione Livelli</span>
                 <span class="toggle-icon">▾</span>
             </h4>
             <div class="collapsible-content">
@@ -690,16 +737,16 @@
 
         <div class="section-box today-section">
             <div class="today-header">
-                <h3 id="today-greeting" class="today-greeting">📅 Corsi di oggi</h3>
+                <h3 id="today-greeting" class="today-greeting"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg> Corsi di oggi</h3>
                 <span id="today-date" class="today-date"></span>
             </div>
             <div id="today-courses-grid" class="today-courses-grid"></div>
-            <div id="today-empty-msg" class="today-empty hidden">🎉 Nessun corso in programma oggi. Buona giornata!</div>
+            <div id="today-empty-msg" class="today-empty hidden"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg> Nessun corso in programma oggi. Buona giornata!</div>
         </div>
 
         <div class="section-box lesson-section collapsed" id="lesson-section-box">
             <h3 id="new-lesson-section" class="lesson-section-title" onclick="toggleLessonSection()">
-                <span>📝 Nuova Lezione</span>
+                <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-note"/></svg> Nuova Lezione</span>
                 <span class="section-toggle-icon">▾</span>
             </h3>
             
@@ -745,7 +792,7 @@
             <div id="instr-course-notes" class="course-notes-box hidden" style="margin-top:20px"></div>
 
             <div id="last-lesson-info" class="last-lesson-box hidden" style="margin-top:20px">
-                <div style="font-weight:bold; color:#b45309; margin-bottom:5px; display:flex; justify-content:space-between"><span>⏪ Ultima Lezione</span><span id="ll-date"></span></div>
+                <div style="font-weight:bold; color:#b45309; margin-bottom:5px; display:flex; justify-content:space-between"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hist"/></svg> Ultima Lezione</span><span id="ll-date"></span></div>
                 <div style="font-size:0.9rem; color:#78350f"><span style="font-weight:bold">Obiettivo:</span> <span id="ll-obj"></span></div>
                 <div style="font-size:0.9rem; color:#78350f"><span style="font-weight:bold">Attività:</span> <span id="ll-act" style="font-style:italic"></span></div>
             </div>
@@ -761,10 +808,10 @@
         </div>
 
         <div class="section-box mycourses-section">
-            <h3 class="mycourses-section-title">📚 I Tuoi Corsi</h3>
-            <div style="display:flex; gap:10px; margin-bottom:20px">
-                <button onclick="switchInstrView('days')" id="btn-instr-days" class="action-btn" style="flex:1; width:auto; font-size:1rem; font-weight:bold">📅 Giorni</button>
-                <button onclick="switchInstrView('levels')" id="btn-instr-levels" class="action-btn" style="flex:1; width:auto; font-size:1rem; font-weight:bold">🎚 Livelli</button>
+            <h3 class="mycourses-section-title"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-books"/></svg> I Tuoi Corsi</h3>
+            <div class="view-switch-container">
+                <button onclick="switchInstrView('days')" id="btn-instr-days" class="switch-btn active"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"/></svg> Giorni</button>
+                <button onclick="switchInstrView('levels')" id="btn-instr-levels" class="switch-btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sliders"/></svg> Livelli</button>
             </div>
 
             <div id="days-overview-grid"></div>
@@ -774,13 +821,13 @@
     
     <div id="course-history" class="hidden">
         <div style="margin-top:30px; border-top:1px solid var(--border); padding-top:15px">
-            <button class="btn-back" onclick="closeHistory()" style="margin-bottom:10px">⬅ Torna ai Corsi</button>
+            <button class="btn-back" onclick="closeHistory()" style="margin-bottom:10px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-back"/></svg> Torna ai Corsi</button>
             
             <div class="section-box">
                 <div class="storico-header">
                     <h3 style="margin:0; color:var(--primary); font-size:1.1rem"><span id="hist-title"></span></h3>
                     <div class="storico-actions">
-                        <button onclick="downloadCoursePDF()" style="background:#ef4444; color:white; border:none; padding:5px 10px; border-radius:6px; cursor:pointer; font-weight:bold">📥 PDF</button>
+                        <button onclick="downloadCoursePDF()" style="background:#ef4444; color:white; border:none; padding:5px 10px; border-radius:6px; cursor:pointer; font-weight:bold"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"/></svg> PDF</button>
                     </div>
                 </div>
                 <div id="history-list"></div>
@@ -792,7 +839,7 @@
 <div id="login-modal" class="modal-overlay" style="display:none"></div>
 <div id="edit-modal" class="modal-overlay" style="display:none">
     <div class="modal-box">
-        <h3 class="modal-title">✏️ Modifica Lezione</h3>
+        <h3 class="modal-title"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pencil"/></svg> Modifica Lezione</h3>
         <input type="hidden" id="edit-id">
         <div class="form-group"><label>Data</label><input type="date" id="edit-data"></div>
         <div class="form-group"><label>Periodo</label><select id="edit-periodo"><option>1° Periodo</option><option>2° Periodo</option></select></div>
@@ -828,8 +875,8 @@
     let currentAgendaDate = new Date(); // NEW: reference date within the currently viewed agenda week
     let currentInstructorEmailFilter = null;
 
-    window.toggleTheme=()=>{document.body.classList.toggle('dark-mode');localStorage.setItem('theme',document.body.classList.contains('dark-mode')?'dark':'light');document.getElementById('theme-toggle').innerText=document.body.classList.contains('dark-mode')?'🌙':'☀️';}
-    if(localStorage.getItem('theme')==='dark'){document.body.classList.add('dark-mode');document.getElementById('theme-toggle').innerText='🌙';}
+    window.toggleTheme=()=>{document.body.classList.toggle('dark-mode');localStorage.setItem('theme',document.body.classList.contains('dark-mode')?'dark':'light');document.getElementById('theme-toggle').innerHTML=document.body.classList.contains('dark-mode')?'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg>':'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sun"/></svg>';}
+    if(localStorage.getItem('theme')==='dark'){document.body.classList.add('dark-mode');document.getElementById('theme-toggle').innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg>';}
     window.openModal = (id) => { document.getElementById(id).style.display='flex'; document.body.classList.add('no-scroll'); }
     window.closeModal = (id) => { document.getElementById(id).style.display='none'; document.body.classList.remove('no-scroll'); }
     window.toggleNotifications=()=>{ const d=document.getElementById('notif-overlay'); if(d.style.display==='flex'){d.style.display='none';document.body.classList.remove('no-scroll');}else{d.style.display='flex';document.body.classList.add('no-scroll');}}
@@ -920,7 +967,7 @@
             const sel=document.getElementById('new-level-select'); sel.innerHTML='<option>Livello...</option>';
             s.forEach(d=>{
                 const l=d.data().nome; allLevelsCache.push(l);
-                div.innerHTML+=`<div class="level-tag" onclick="openObjConfig('${l}')">${l} <span onclick="event.stopPropagation();deleteLevel('${d.id}')" style="margin-left:5px;opacity:0.6">✕</span></div>`;
+                div.innerHTML+=`<div class="level-tag" onclick="openObjConfig('${l}')">${l} <span onclick="event.stopPropagation();deleteLevel('${d.id}')" style="margin-left:5px;opacity:0.6"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg></span></div>`;
                 sel.innerHTML+=`<option value="${l}">${l}</option>`;
             });
             if(currentAdminView==='levels') renderApp();
@@ -1110,10 +1157,10 @@
                     <div class="agenda-course-card ${done ? 'done' : ''}" ${clickAttr}>
                         <div class="ac-top-row">
                             <span class="ac-time-badge">${c.ora || '--:--'}</span>
-                            <span class="ac-check-icon">${done ? '✅' : '⬜'}</span>
+                            <span class="ac-check-icon">${done ? '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>' : '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-circle"/></svg>'}</span>
                         </div>
                         <span class="ac-course-name">${c.nome}</span>
-                        <span class="ac-instr-name">👤 ${instrName}</span>
+                        <span class="ac-instr-name"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg> ${instrName}</span>
                     </div>`;
                 });
             }
@@ -1137,11 +1184,11 @@
              html += `
             <div style="background:var(--bg-body); padding:10px; border-radius:8px; margin-bottom:10px; border:1px solid var(--border);">
                 <div class="clickable-agenda-title" onclick="goToHistoryFromAgenda('${l.corso}', '${email}')">
-                    📂 ${l.corso}
+                    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-folder"/></svg> ${l.corso}
                 </div>
-                <div style="font-size:0.9rem; margin-bottom:4px;">🎯 ${l.obiettivo}</div>
-                <div style="font-size:0.9rem; color:var(--text-sub);">📝 ${l.attivita}</div>
-                <div style="font-size:0.8rem; margin-top:4px; font-weight:600;">👥 Presenti: ${l.presenze}</div>
+                <div style="font-size:0.9rem; margin-bottom:4px;"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target"/></svg> ${l.obiettivo}</div>
+                <div style="font-size:0.9rem; color:var(--text-sub);"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-note"/></svg> ${l.attivita}</div>
+                <div style="font-size:0.8rem; margin-top:4px; font-weight:600;"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-users"/></svg> Presenti: ${l.presenze}</div>
             </div>`;
         });
 
@@ -1196,7 +1243,7 @@
             <div class="user-card ${e === currentSelectedDetail ? 'active' : ''}" onclick="selectItem('${e}')">
                 <div class="uc-header">
                     <div class="uc-name">${name}</div>
-                    <button class="action-btn" style="width:25px;height:25px;font-size:0.8rem" onclick="event.stopPropagation();renameUser('${e}')">✏️</button>
+                    <button class="action-btn" style="width:25px;height:25px;font-size:0.8rem" onclick="event.stopPropagation();renameUser('${e}')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pencil"/></svg></button>
                 </div>
                 <span class="uc-email">${e}</span>
                 <div class="uc-stats">
@@ -1240,13 +1287,13 @@
 
             html += `
                 <div class="detail-course-card">
-                    <span class="dc-title" onclick="openAdminCourseHistory('${c.nome}', '${c.istruttore}')">📂 ${c.nome}</span>
-                    <div class="dc-meta">👤 ${instrName}</div>
-                    <div class="dc-meta">👥 Iscritti: ${enrolled} | 📊 Media: ${average}</div>
+                    <span class="dc-title" onclick="openAdminCourseHistory('${c.nome}', '${c.istruttore}')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-folder"/></svg> ${c.nome}</span>
+                    <div class="dc-meta"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg> ${instrName}</div>
+                    <div class="dc-meta"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-users"/></svg> Iscritti: ${enrolled} | <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg> Media: ${average}</div>
                     <div class="dc-actions">
-                        <button onclick="openCourseSettings('${c.id}')" title="Valutazione">🎯</button>
-                        <button onclick="reassignInstructor('${c.id}','${c.istruttore}')" title="Riassegna">👤</button>
-                        <button onclick="deleteAssignment('${c.id}')" style="color:var(--danger)" title="Elimina">🗑️</button>
+                        <button onclick="openCourseSettings('${c.id}')" title="Valutazione"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target"/></svg></button>
+                        <button onclick="reassignInstructor('${c.id}','${c.istruttore}')" title="Riassegna"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg></button>
+                        <button onclick="deleteAssignment('${c.id}')" style="color:var(--danger)" title="Elimina"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trash"/></svg></button>
                     </div>
                 </div>`;
         });
@@ -1278,7 +1325,7 @@
         // (altrimenti sarebbe un filtro ridondante, dato che i corsi condividono già lo stesso livello)
         const secondBtn = document.getElementById('btn-adm-det-levels');
         if(currentAdminView==='levels') {
-            secondBtn.innerText = '👤 Istruttore';
+            secondBtn.innerHTML = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg> Istruttore';
             const iGroups={}; pool.forEach(c=>{const e=c.istruttore||'Altro'; if(!iGroups[e])iGroups[e]=[]; iGroups[e].push(c);});
             Object.keys(iGroups).sort((a,b)=>{
                 const nameA=(allAnagraficaCache[a]?.nome||a).toLowerCase();
@@ -1289,7 +1336,7 @@
                 lGrid.innerHTML += renderDetailSection(name, iGroups[e]);
             });
         } else {
-            secondBtn.innerText = '🎚 Livelli';
+            secondBtn.innerHTML = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sliders"/></svg> Livelli';
             const lGroups={}; pool.forEach(c=>{const l=c.livello||'Altro'; if(!lGroups[l])lGroups[l]=[]; lGroups[l].push(c);});
             Object.keys(lGroups).sort().forEach(l=>{
                 lGrid.innerHTML += renderDetailSection(l, lGroups[l]);
@@ -1307,7 +1354,7 @@
         container.classList.remove('hidden'); 
         
         // --- FIX TITLE: Set dynamic course name ---
-        document.getElementById('admin-history-title').innerHTML = `📝 Storico: <span style="color:var(--text-main)">${courseName}</span>`;
+        document.getElementById('admin-history-title').innerHTML = `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-note"/></svg> Storico: <span style="color:var(--text-main)">${courseName}</span>`;
         
         let p=allLessonsCache.filter(x=>x.corso===courseName); 
         if(instructorEmail) p=p.filter(x=>x.email===instructorEmail); 
@@ -1326,14 +1373,14 @@
                     <div class="lc-top">
                         <div class="lc-info">
                             <span class="lc-date">${new Date(d.data).toLocaleDateString()}</span>
-                            <span class="lc-badge">👥 ${d.presenze}</span>
+                            <span class="lc-badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-users"/></svg> ${d.presenze}</span>
                         </div>
                         <div class="lc-actions">
-                             <button class="mini-btn delete" onclick="deleteLesson('${d.id}')">🗑️</button>
+                             <button class="mini-btn delete" onclick="deleteLesson('${d.id}')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trash"/></svg></button>
                         </div>
                     </div>
-                    <div class="lc-row"><span class="lc-icon">🎯</span> ${d.obiettivo}</div>
-                    <div class="lc-row"><span class="lc-icon">📝</span> ${d.attivita}</div>
+                    <div class="lc-row"><span class="lc-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target"/></svg></span> ${d.obiettivo}</div>
+                    <div class="lc-row"><span class="lc-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-note"/></svg></span> ${d.attivita}</div>
                     ${d.note ? `<div class="lc-note">Note: ${d.note}</div>` : ''}
                 </div>`; 
             });
@@ -1358,7 +1405,7 @@
             document.getElementById('cs-id').value=c.id; document.getElementById('cs-iscritti').value=c.iscritti||""; document.getElementById('cs-note').value=c.note_corso||"";
             currentAdminProgress=c.progress||{}; 
             const csLU = document.getElementById('cs-last-updated'); const csFormatted = formatLastUpdated(c.progress_updated);
-            if(csFormatted) { csLU.innerText = `🕒 Ultimo aggiornamento: ${csFormatted}`; csLU.classList.remove('hidden'); } else { csLU.classList.add('hidden'); }
+            if(csFormatted) { csLU.innerHTML = `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg> Ultimo aggiornamento: ${csFormatted}`; csLU.classList.remove('hidden'); } else { csLU.classList.add('hidden'); }
             renderAdminTrafficLights(c.livello, 'admin-obj-list-current', 'modal-lvl-current-title');
             const nextLvl = getNextLevelName(c.livello);
             renderAdminTrafficLights(nextLvl, 'admin-obj-list-next', 'modal-lvl-next-title');
@@ -1367,7 +1414,7 @@
             const c=allActiveAssignmentsCache.find(x=>x.id===id); if(!c)return;
             document.getElementById('io-title').innerText = c.nome;
             const ioLU = document.getElementById('io-last-updated'); const ioFormatted = formatLastUpdated(c.progress_updated);
-            if(ioFormatted) { ioLU.innerText = `🕒 Ultimo aggiornamento: ${ioFormatted}`; ioLU.classList.remove('hidden'); } else { ioLU.classList.add('hidden'); }
+            if(ioFormatted) { ioLU.innerHTML = `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg> Ultimo aggiornamento: ${ioFormatted}`; ioLU.classList.remove('hidden'); } else { ioLU.classList.add('hidden'); }
             renderInstructorTrafficLights(c.livello, 'io-list-current', 'io-lvl-current-title', c.progress);
             const nextLvl = getNextLevelName(c.livello);
             renderInstructorTrafficLights(nextLvl, 'io-list-next', 'io-lvl-next-title', c.progress);
@@ -1375,7 +1422,7 @@
             // NOTE NEL MODALE
             const notesDiv = document.getElementById('io-notes');
             if (c.note_corso) {
-                notesDiv.innerHTML = `<strong>ℹ️ Note del Corso:</strong> ${c.note_corso}`;
+                notesDiv.innerHTML = `<strong>ℹ Note del Corso:</strong> ${c.note_corso}`;
                 notesDiv.classList.remove('hidden');
             } else {
                 notesDiv.classList.add('hidden');
@@ -1584,7 +1631,7 @@
                 <div class="today-course-card ${doneToday ? 'done' : ''}" onclick="quickLogCourse('${c.id}')">
                     <div class="tc-time">${c.ora || '--:--'}</div>
                     <div class="tc-name">${c.nome}</div>
-                    <div class="tc-status">${doneToday ? '✅ Registrata' : '📝 Da registrare'}</div>
+                    <div class="tc-status">${doneToday ? '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg> Registrata' : '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-note"/></svg> Da registrare'}</div>
                 </div>`;
         });
     }
@@ -1667,7 +1714,7 @@
 
         // NOTE NELLA DASHBOARD
         if(c.note_corso) {
-            notesBox.innerHTML = `<strong>ℹ️ Note del Corso:</strong> ${c.note_corso}`;
+            notesBox.innerHTML = `<strong>ℹ Note del Corso:</strong> ${c.note_corso}`;
             notesBox.classList.remove('hidden');
         } else {
             notesBox.classList.add('hidden');
@@ -1687,7 +1734,7 @@
         if (hasCurr || hasNext) {
             wrapper.classList.remove('hidden');
             const instrLU = document.getElementById('instr-last-updated'); const instrFormatted = formatLastUpdated(c.progress_updated);
-            if(instrFormatted) { instrLU.innerText = `🕒 Ultimo aggiornamento: ${instrFormatted}`; instrLU.classList.remove('hidden'); } else { instrLU.classList.add('hidden'); }
+            if(instrFormatted) { instrLU.innerHTML = `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clock"/></svg> Ultimo aggiornamento: ${instrFormatted}`; instrLU.classList.remove('hidden'); } else { instrLU.classList.add('hidden'); }
             renderInstructorTrafficLights(c.livello, 'instr-obj-list-current', 'instr-lvl-current-title', c.progress);
             renderInstructorTrafficLights(nextLvl, 'instr-obj-list-next', 'instr-lvl-next-title', c.progress);
         } else {
@@ -1710,10 +1757,8 @@
 
     window.switchInstrView=(v)=>{
         currentInstrTab=v;
-        document.getElementById('btn-instr-days').style.background=v==='days'?'var(--primary)':'var(--input-bg)';
-        document.getElementById('btn-instr-days').style.color=v==='days'?'white':'var(--text-main)';
-        document.getElementById('btn-instr-levels').style.background=v==='levels'?'var(--primary)':'var(--input-bg)';
-        document.getElementById('btn-instr-levels').style.color=v==='levels'?'white':'var(--text-main)';
+        document.getElementById('btn-instr-days').classList.toggle('active',v==='days');
+        document.getElementById('btn-instr-levels').classList.toggle('active',v==='levels');
         if(v==='days') { document.getElementById('days-overview-grid').classList.remove('hidden'); document.getElementById('levels-overview-grid').classList.add('hidden'); }
         else { document.getElementById('days-overview-grid').classList.add('hidden'); document.getElementById('levels-overview-grid').classList.remove('hidden'); }
         renderInstrOverview();
@@ -1741,11 +1786,11 @@
                 <div class="course-folder">
                     <div class="cf-title" onclick="openHistory('${c.nome}')">${c.nome}</div>
                     <div class="cf-meta">
-                        <div class="cf-stat-item">👥 Iscritti: ${enrolled} | 📊 Media: ${average}</div>
+                        <div class="cf-stat-item"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-users"/></svg> Iscritti: ${enrolled} | <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chart"/></svg> Media: ${average}</div>
                     </div>
                     <div class="cf-actions">
-                        <button onclick="openCourseSettings('${c.id}')" title="Obiettivi">🎯 Obiettivi</button>
-                        <button class="cf-history-btn" onclick="openHistory('${c.nome}')" title="Storico">📋 ${count} Schede</button>
+                        <button onclick="openCourseSettings('${c.id}')" title="Obiettivi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target"/></svg> Obiettivi</button>
+                        <button class="cf-history-btn" onclick="openHistory('${c.nome}')" title="Storico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-clip"/></svg> ${count} Schede</button>
                     </div>
                 </div>`;
         });
@@ -1770,7 +1815,7 @@
         document.getElementById('levels-overview-grid').classList.add('hidden'); 
         document.getElementById('course-history').classList.remove('hidden'); 
         // --- FIX TITLE ISTRUTTORE ---
-        document.getElementById('hist-title').innerHTML=`📝 Storico: <span style="color:var(--text-main)">${n}</span>`;
+        document.getElementById('hist-title').innerHTML=`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-note"/></svg> Storico: <span style="color:var(--text-main)">${n}</span>`;
         renderHistoryList(); 
     };
     window.closeHistory=()=>{ document.getElementById('course-history').classList.add('hidden'); window.switchInstrView(currentInstrTab); };
@@ -1783,15 +1828,15 @@
                 <div class="lc-top">
                     <div class="lc-info">
                         <span class="lc-date">${new Date(d.data).toLocaleDateString()}</span>
-                        <span class="lc-badge">👥 ${d.presenze}</span>
+                        <span class="lc-badge"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-users"/></svg> ${d.presenze}</span>
                     </div>
                     <div class="lc-actions">
-                        <button class="mini-btn" onclick="openEditModal('${d.id}')">✏️</button>
-                        <button class="mini-btn delete" onclick="deleteLesson('${d.id}')">🗑️</button>
+                        <button class="mini-btn" onclick="openEditModal('${d.id}')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pencil"/></svg></button>
+                        <button class="mini-btn delete" onclick="deleteLesson('${d.id}')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trash"/></svg></button>
                     </div>
                 </div>
-                <div class="lc-row"><span class="lc-icon">🎯</span> ${d.obiettivo}</div>
-                <div class="lc-row"><span class="lc-icon">📝</span> ${d.attivita}</div>
+                <div class="lc-row"><span class="lc-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target"/></svg></span> ${d.obiettivo}</div>
+                <div class="lc-row"><span class="lc-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-note"/></svg></span> ${d.attivita}</div>
                 ${d.note ? `<div class="lc-note">Note: ${d.note}</div>` : ''}
             </div>`; 
         });
@@ -1880,7 +1925,7 @@
 
     window.sendNotice=async()=>{ const t=document.getElementById('admin-notice-text').value; if(t) await addDoc(collection(db,"avvisi"),{testo:t, destinatario:document.getElementById('admin-notice-target').value, data:new Date()}); document.getElementById('admin-notice-text').value=""; toast("Inviato"); };
     window.deleteNotice=async(id)=>{ if(confirm("Eliminare?")) await deleteDoc(doc(db,"avvisi",id)); };
-    function renderAdminNotices(){ const l=document.getElementById('admin-sent-notices'); const b=document.getElementById('notif-badge'); l.innerHTML=""; let c=0; allNoticesCache.sort((a,b)=>b.data.seconds-a.data.seconds).forEach(n=>{ c++; l.innerHTML+=`<div style="padding:8px 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; font-size:0.9rem; align-items:center;"><div><b>A: ${n.destinatario==='all'?'Tutti':n.destinatario}</b><br>${n.testo}</div><button onclick="deleteNotice('${n.id}')" style="color:var(--danger); border:none; background:none; font-size:1.2rem; cursor:pointer;">🗑️</button></div>`; }); if(c===0) l.innerHTML="<p style='color:var(--text-sub); font-size:0.85rem'>Nessun avviso attivo.</p>"; b.innerText=c; b.classList.toggle('hidden', c===0); }
+    function renderAdminNotices(){ const l=document.getElementById('admin-sent-notices'); const b=document.getElementById('notif-badge'); l.innerHTML=""; let c=0; allNoticesCache.sort((a,b)=>b.data.seconds-a.data.seconds).forEach(n=>{ c++; l.innerHTML+=`<div style="padding:8px 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; font-size:0.9rem; align-items:center;"><div><b>A: ${n.destinatario==='all'?'Tutti':n.destinatario}</b><br>${n.testo}</div><button onclick="deleteNotice('${n.id}')" style="color:var(--danger); border:none; background:none; font-size:1.2rem; cursor:pointer;"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trash"/></svg></button></div>`; }); if(c===0) l.innerHTML="<p style='color:var(--text-sub); font-size:0.85rem'>Nessun avviso attivo.</p>"; b.innerText=c; b.classList.toggle('hidden', c===0); }
     function renderInstructorNotices(){ const l=document.getElementById('notif-list'); const b=document.getElementById('notif-badge'); l.innerHTML=""; let c=0; allNoticesCache.sort((a,b)=>b.data.seconds-a.data.seconds).forEach(n=>{ if(n.destinatario==='all' || n.destinatario===currentUser.email.toLowerCase()){ c++; l.innerHTML+=`<div class="notif-item"><div style="flex:1"><small style="color:var(--text-sub)">${new Date(n.data.seconds*1000).toLocaleDateString()}</small><br>${n.testo}</div></div>`; } }); if(c===0) l.innerHTML="<p style='padding:20px;text-align:center;color:gray'>Nessun avviso.</p>"; b.innerText=c; b.classList.toggle('hidden', c===0); }
     
     window.deleteLesson = async(id) => { if(confirm("Eliminare?")) await deleteDoc(doc(db,"registro_didattico",id)); };
